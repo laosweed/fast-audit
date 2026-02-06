@@ -36,14 +36,20 @@ export default function ApprovalRecordsCell({ value }: ApprovalRecordsCellProps)
         return <span className="text-zinc-500">—</span>;
     }
 
+    const phaBossRecord = records.find(r => r.name.toLowerCase().includes('pha boss'));
+    const displayLabel = phaBossRecord ? phaBossRecord.datetime : `${records.length} approvals`;
+
     return (
         <div className="relative">
             {/* Summary / Collapsed View */}
             <button
                 onClick={() => setIsExpanded(!isExpanded)}
                 className="flex items-center gap-2 text-left hover:bg-white/5 rounded-lg px-2 py-1 -mx-2 -my-1 transition-colors"
+                title={phaBossRecord ? "Click to see all approvals" : "Click to view details"}
             >
-                <span className="text-cyan-400 font-medium">{records.length} approvals</span>
+                <span className={`font-medium ${phaBossRecord ? 'text-emerald-400' : 'text-cyan-400'}`}>
+                    {displayLabel}
+                </span>
                 <svg
                     className={`w-4 h-4 text-zinc-500 transition-transform ${isExpanded ? 'rotate-180' : ''}`}
                     fill="none"
@@ -77,18 +83,18 @@ export default function ApprovalRecordsCell({ value }: ApprovalRecordsCellProps)
                                 <div className="flex items-start justify-between gap-2 mb-2">
                                     <div className="flex items-center gap-2">
                                         <div className={`w-2 h-2 rounded-full ${record.action.toLowerCase().includes('approve')
-                                                ? 'bg-emerald-400'
-                                                : record.action.toLowerCase().includes('reject')
-                                                    ? 'bg-rose-400'
-                                                    : 'bg-amber-400'
+                                            ? 'bg-emerald-400'
+                                            : record.action.toLowerCase().includes('reject')
+                                                ? 'bg-rose-400'
+                                                : 'bg-amber-400'
                                             }`} />
                                         <span className="font-medium text-white text-sm">{record.name}</span>
                                     </div>
                                     <span className={`px-2 py-0.5 rounded text-xs font-medium ${record.action.toLowerCase().includes('approve')
-                                            ? 'bg-emerald-500/20 text-emerald-400'
-                                            : record.action.toLowerCase().includes('reject')
-                                                ? 'bg-rose-500/20 text-rose-400'
-                                                : 'bg-amber-500/20 text-amber-400'
+                                        ? 'bg-emerald-500/20 text-emerald-400'
+                                        : record.action.toLowerCase().includes('reject')
+                                            ? 'bg-rose-500/20 text-rose-400'
+                                            : 'bg-amber-500/20 text-amber-400'
                                         }`}>
                                         {record.action}
                                     </span>

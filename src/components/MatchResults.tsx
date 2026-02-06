@@ -2,6 +2,7 @@
 
 import React from 'react';
 import { SheetData } from './DataTable';
+import ApprovalRecordsCell, { isApprovalRecordsFormat } from './ApprovalRecordsCell';
 
 export interface MatchResult {
     matched: {
@@ -176,12 +177,20 @@ export default function MatchResults({
                                         <td className="px-4 py-3 text-sm text-emerald-400 font-medium">{match.key}</td>
                                         {match.file1Row.map((cell, i) => (
                                             <td key={`f1-${i}`} className="px-4 py-3 text-sm text-zinc-300 whitespace-nowrap max-w-[200px] truncate">
-                                                {formatCell(cell)}
+                                                {isApprovalRecordsFormat(String(cell)) ? (
+                                                    <ApprovalRecordsCell value={String(cell)} />
+                                                ) : (
+                                                    formatCell(cell)
+                                                )}
                                             </td>
                                         ))}
                                         {match.file2Row.map((cell, i) => (
                                             <td key={`f2-${i}`} className="px-4 py-3 text-sm text-zinc-300 whitespace-nowrap max-w-[200px] truncate">
-                                                {formatCell(cell)}
+                                                {isApprovalRecordsFormat(String(cell)) ? (
+                                                    <ApprovalRecordsCell value={String(cell)} />
+                                                ) : (
+                                                    formatCell(cell)
+                                                )}
                                             </td>
                                         ))}
                                     </tr>
@@ -208,7 +217,11 @@ export default function MatchResults({
                                         <td className="px-4 py-3 text-sm text-zinc-600 font-mono">{idx + 1}</td>
                                         {row.map((cell, i) => (
                                             <td key={i} className={`px-4 py-3 text-sm whitespace-nowrap max-w-[200px] truncate ${i === matchCol1 ? 'text-amber-400' : 'text-zinc-300'}`}>
-                                                {formatCell(cell)}
+                                                {isApprovalRecordsFormat(String(cell)) ? (
+                                                    <ApprovalRecordsCell value={String(cell)} />
+                                                ) : (
+                                                    formatCell(cell)
+                                                )}
                                             </td>
                                         ))}
                                     </tr>
@@ -235,7 +248,11 @@ export default function MatchResults({
                                         <td className="px-4 py-3 text-sm text-zinc-600 font-mono">{idx + 1}</td>
                                         {row.map((cell, i) => (
                                             <td key={i} className={`px-4 py-3 text-sm whitespace-nowrap max-w-[200px] truncate ${i === matchCol2 ? 'text-rose-400' : 'text-zinc-300'}`}>
-                                                {formatCell(cell)}
+                                                {isApprovalRecordsFormat(String(cell)) ? (
+                                                    <ApprovalRecordsCell value={String(cell)} />
+                                                ) : (
+                                                    formatCell(cell)
+                                                )}
                                             </td>
                                         ))}
                                     </tr>

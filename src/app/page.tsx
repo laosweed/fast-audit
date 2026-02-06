@@ -28,7 +28,7 @@ export default function Home() {
     const wb = XLSX.read(arrayBuffer, { type: 'array' });
     const sheetName = wb.SheetNames[0];
     const worksheet = wb.Sheets[sheetName];
-    const jsonData = XLSX.utils.sheet_to_json<Record<string, unknown>>(worksheet, {
+    const jsonData = XLSX.utils.sheet_to_json<(string | number | boolean | null)[]>(worksheet, {
       header: 1,
       defval: null,
       raw: false
